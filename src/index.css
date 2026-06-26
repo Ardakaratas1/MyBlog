@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0A0A0F;
+  --color-surface: #12121A;
+  --color-text-primary: #E8E8F0;
+  --color-muted: #8A8A9E;
+  --color-stroke: rgba(108, 99, 255, 0.15);
+  --color-accent: #00F5C4;
+  
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+  --font-code: 'JetBrains Mono', monospace;
+  
+  --animate-scroll-down: scroll-down 1.5s ease-in-out infinite;
+  --animate-role-fade-in: role-fade-in 0.4s ease-out forwards;
+  --animate-gradient-shift: gradient-shift 6s ease infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite alternate;
+}
+
+/* Base Body Styling */
+body {
+  background-color: #0A0A0F;
+  color: #E8E8F0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #12121A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6C63FF, #00F5C4);
+}
+
+/* Accent Gradient Class */
+.accent-gradient {
+  background: linear-gradient(90deg, #6C63FF 0%, #00F5C4 100%);
+}
+
+.text-accent-gradient {
+  background: linear-gradient(90deg, #6C63FF 0%, #00F5C4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================
+   FEATURE 4: Film Grain Overlay
+   ============================================ */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  animation: grain-shift 0.4s steps(4) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(1px, -1px); }
+  75% { transform: translate(-1px, 2px); }
+  100% { transform: translate(2px, -2px); }
+}
+
+/* ============================================
+   FEATURE 5: Aurora Gradient Mesh
+   ============================================ */
+.aurora-mesh {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  pointer-events: none;
+  opacity: 0.12;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(108, 99, 255, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 245, 196, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(108, 99, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 90%, rgba(0, 245, 196, 0.25) 0%, transparent 40%);
+  animation: aurora-drift 12s ease-in-out infinite alternate;
+  filter: blur(60px);
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+  33% {
+    transform: translate(3%, -2%) rotate(2deg);
+  }
+  66% {
+    transform: translate(-2%, 3%) rotate(-1deg);
+  }
+  100% {
+    transform: translate(1%, -1%) rotate(1deg);
+  }
+}
+
+/* ============================================
+   FEATURE 6: Floating Code Snippets
+   ============================================ */
+.floating-code-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-code-snippet {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(108, 99, 255, 0.08);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  animation: code-float linear infinite;
+  will-change: transform;
+}
+
+.floating-code-snippet:nth-child(odd) {
+  color: rgba(0, 245, 196, 0.06);
+}
+
+@keyframes code-float {
+  0% {
+    transform: translateY(105vh) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(3deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   FEATURE 2: Mouse-Tracking Spotlight (Cards)
+   ============================================ */
+.card-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-spotlight::before {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, 50%);
+  left: var(--mouse-x, 50%);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 245, 196, 0.08) 0%,
+    rgba(108, 99, 255, 0.04) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Card border glow on hover */
+.card-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    transparent 20%,
+    rgba(0, 245, 196, 0.15) 50%,
+    transparent 80%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card-spotlight:hover::after {
+  opacity: 1;
+}
+
+/* ============================================
+   FEATURE 1: Scroll-Triggered Reveal Classes
+   ============================================ */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(6px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+
+.scroll-reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+/* Stagger delays for child elements */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+
+/* Animations Keyframes */
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes role-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    filter: drop-shadow(0 0 15px rgba(0, 245, 196, 0.25));
+  }
+  100% {
+    filter: drop-shadow(0 0 35px rgba(0, 245, 196, 0.6));
+  }
+}
+
+/* Custom animations utility mapping */
+.animate-scroll-down {
+  animation: scroll-down 1.5s ease-in-out infinite;
+}
+
+.animate-role-fade-in {
+  animation: role-fade-in 0.4s ease-out forwards;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite alternate;
+}
+
+/* Custom cursor styling (Desktop-only via JS) */
+.custom-cursor-dot,
+.custom-cursor-circle {
+  pointer-events: none;
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor-dot,
+  .custom-cursor-circle {
+    display: block;
+  }
+}
+
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #00F5C4;
+  box-shadow: 0 0 10px #00F5C4;
+}
+
+.custom-cursor-circle {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #6C63FF;
+  opacity: 0.5;
+  transition: transform 0.08s ease-out;
+}
+
+/* Dynamic Cursor Hover Classes */
+body.hovering-interactive .custom-cursor-circle {
+  transform: translate(-50%, -50%) scale(1.5);
+  background-color: rgba(108, 99, 255, 0.1);
+  border-color: #00F5C4;
+  opacity: 0.8;
+}
+
+body.hovering-interactive .custom-cursor-dot {
+  transform: translate(-50%, -50%) scale(0.5);
+  background-color: #6C63FF;
+}
+
+/* Halftone dot pattern overlay utility */
+.halftone-overlay {
+  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* ============================================
+   FEATURE 3: Animated Counter Styling
+   ============================================ */
+.stat-counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
