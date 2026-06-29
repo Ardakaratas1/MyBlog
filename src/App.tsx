@@ -118,15 +118,14 @@ const SKILL_CATEGORIES = [
     skills: [
       { name: "Java", note: "Nesne Yönelimli Programlama ve veri yapılarında ana dilim." },
       { name: "Java Swing", note: "Masaüstü kullanıcı arayüzü (GUI) ve pencereli uygulamalar." },
-      { name: "MySQL", note: "İlişkisel veritabanı tasarımı, tablolar arası ilişkiler ve SQL sorguları." },
+      { name: "MySQL", note: "İlişkisel veritabanı tasarımı, tablolar arası ilişkiler og SQL sorguları." },
       { name: "HTML & CSS", note: "Modern responsive arayüz tasarımları ve flex/grid yerleşimleri." },
-      { name: "JavaScript", note: "Esnek DOM manipülasyonları, esenkron işlemler ve modern web mantığı." },
+      { name: "JavaScript", note: "Esnek DOM manipülasyonları, eşzamanlı işlemler ve modern web mantığı." },
       { name: "C", note: "Sistem programlama, bellek yönetimi ve düşük seviyeli kod temellerim." }
     ]
   }
 ];
 
-// Courses Data Grouped by Semester
 const COURSE_GROUPS: CourseGroup[] = [
   {
     title: "1. Sınıf 1. Dönem",
@@ -208,14 +207,12 @@ const COURSE_GROUPS: CourseGroup[] = [
   }
 ];
 
-// FEATURE 3: Stats data for animated counters
 const STATS = [
   { value: 2, suffix: "+ Yıl", label: "Kodlama Deneyimi", color: "text-accent" },
   { value: 20, suffix: "+ Ders", label: "Tamamlanan Ders", color: "text-[#6C63FF]" },
   { value: 3.08, suffix: " GPA", label: "Not Ortalaması", color: "text-accent", isDecimal: true },
 ];
 
-// FEATURE 3: Animated Counter Hook
 function useCountUp(target: number, isVisible: boolean, duration = 2000, isDecimal = false) {
   const [count, setCount] = useState(0);
   const hasAnimated = useRef(false);
@@ -228,7 +225,6 @@ function useCountUp(target: number, isVisible: boolean, duration = 2000, isDecim
     const step = () => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // easeOutExpo
       const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
       const current = eased * target;
       setCount(isDecimal ? parseFloat(current.toFixed(2)) : Math.floor(current));
@@ -240,7 +236,6 @@ function useCountUp(target: number, isVisible: boolean, duration = 2000, isDecim
   return count;
 }
 
-// FEATURE 3: Stat Counter Component
 function AnimatedStat({ value, suffix, label, color, isDecimal = false }: {
   value: number;
   suffix: string;
@@ -263,10 +258,10 @@ function AnimatedStat({ value, suffix, label, color, isDecimal = false }: {
 
   return (
     <div ref={ref} className="scroll-reveal">
-      <h3 className={`text-5xl md:text-6xl font-display font-bold ${color} mb-2 stat-counter`}>
+      <h3 className={`text-4xl md:text-5xl lg:text-6xl font-display font-bold ${color} mb-2 stat-counter`}>
         {isDecimal ? count.toFixed(2) : count}{suffix}
       </h3>
-      <p className="text-xs uppercase tracking-widest text-muted">{label}</p>
+      <p className="text-[10px] md:text-xs uppercase tracking-widest text-muted">{label}</p>
     </div>
   );
 }
@@ -320,7 +315,6 @@ export default function App() {
     }
   };
 
-  // Typewriter effect cycle
   useEffect(() => {
     if (isLoading) return;
     const interval = setInterval(() => {
@@ -329,7 +323,6 @@ export default function App() {
     return () => clearInterval(interval);
   }, [isLoading]);
 
-  // GSAP Entrance & Scroll Animations
   useEffect(() => {
     if (isLoading) return;
 
@@ -349,7 +342,6 @@ export default function App() {
     return () => ctx.revert();
   }, [isLoading]);
 
-  // FEATURE 1: Scroll-Triggered Reveal with IntersectionObserver
   useEffect(() => {
     if (isLoading) return;
 
@@ -364,7 +356,6 @@ export default function App() {
       { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
     );
 
-    // Delay to let DOM render
     const timer = setTimeout(() => {
       document.querySelectorAll(".scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale").forEach((el) => {
         observer.observe(el);
@@ -372,12 +363,11 @@ export default function App() {
     }, 100);
 
     return () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       observer.disconnect();
     };
   }, [isLoading]);
 
-  // Custom Cursor trailing effect
   useEffect(() => {
     const dot = document.getElementById("cursor-dot");
     const circle = document.getElementById("cursor-circle");
@@ -423,7 +413,6 @@ export default function App() {
     };
   }, [isLoading]);
 
-  // FEATURE 2: 3D perspective card tilt + spotlight tracking
   const handleCardTilt = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
     const card = e.currentTarget;
@@ -466,9 +455,9 @@ export default function App() {
   return (
     <div ref={heroContainerRef} className="relative min-h-screen bg-bg selection:bg-accent/30 selection:text-white overflow-hidden text-text-primary font-body animate-fade-in">
       
-      {/* Custom Cursor elements */}
-      <div className="custom-cursor-dot" id="cursor-dot"></div>
-      <div className="custom-cursor-circle" id="cursor-circle"></div>
+      {/* Custom Cursor elements (Hidden on mobile for better touch experience) */}
+      <div className="custom-cursor-dot hidden md:block" id="cursor-dot"></div>
+      <div className="custom-cursor-circle hidden md:block" id="cursor-circle"></div>
 
       {/* FEATURE 4: Film Grain Overlay */}
       <div className="film-grain" />
@@ -481,8 +470,8 @@ export default function App() {
             {/* 3D Background Scene */}
             <Scene3D />
 
-            {/* FEATURE 6: Floating Code Snippets */}
-            <div className="floating-code-container">
+            {/* FEATURE 6: Floating Code Snippets (Hidden or minimized on mobile for readability) */}
+            <div className="floating-code-container hidden sm:block">
               {CODE_SNIPPETS.map((snippet, i) => (
                 <div
                   key={i}
@@ -502,7 +491,7 @@ export default function App() {
             <Navbar />
 
             {/* Hero Section */}
-            <section id="hero" className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+            <section id="hero" className="relative min-h-screen w-full flex items-center justify-center overflow-hidden py-20 md:py-0">
               {/* FEATURE 5: Aurora gradient mesh */}
               <div className="aurora-mesh z-[5]" />
               
@@ -511,16 +500,16 @@ export default function App() {
               <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-bg to-transparent z-10" />
 
               {/* Hero Contents */}
-              <div className="container mx-auto px-6 relative z-20 flex flex-col md:flex-row items-center justify-between gap-12 mt-16">
-                <div className="flex-1 flex flex-col items-start text-left">
+              <div className="container mx-auto px-6 relative z-20 flex flex-col-reverse md:flex-row items-center justify-between gap-12 mt-12 md:mt-16">
+                <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left">
                   <div className="blur-in inline-block rounded-full bg-stroke px-4 py-1.5 text-xs font-semibold text-accent border border-accent/20 mb-6 tracking-wide">
                     Bilgisayar Mühendisliği Öğrencisi
                   </div>
-                  <h1 className="name-reveal text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-none tracking-tight text-white mb-6">
+                  <h1 className="name-reveal text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold leading-none tracking-tight text-white mb-6">
                     Arda <br className="hidden md:inline" />
                     <span className="text-accent-gradient">Karataş</span>
                   </h1>
-                  <div className="blur-in text-2xl md:text-3xl font-display font-medium text-text-primary/95 mb-4 flex items-center gap-2">
+                  <div className="blur-in text-xl sm:text-2xl md:text-3xl font-display font-medium text-text-primary/95 mb-4 flex flex-wrap justify-center md:justify-start items-center gap-2">
                     <span className="text-muted">Ben bir</span>
                     <AnimatePresence mode="wait">
                       <motion.span
@@ -535,22 +524,22 @@ export default function App() {
                       </motion.span>
                     </AnimatePresence>
                   </div>
-                  <p className="blur-in text-sm md:text-base text-muted max-w-lg mb-8 leading-relaxed">
+                  <p className="blur-in text-xs sm:text-sm md:text-base text-muted max-w-lg mb-8 leading-relaxed">
                     İstanbul Aydın Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. Java, C ve modern web teknolojileri üzerine çalışıyor; veritabanı yönetim sistemlerinden sözdizim çözümleyicilere kadar farklı alanlarda projeler geliştiriyorum. Yazılımı sadece kod yazmak olarak değil, karmaşık problemlere zarif çözümler üretmek olarak görüyorum.
                   </p>
-                  <div className="blur-in flex flex-wrap gap-4">
-                    <a href="#work" className="btn btn-primary rounded-full px-8 py-3.5 bg-accent text-bg font-semibold hover:opacity-90 transition duration-300">
+                  <div className="blur-in flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                    <a href="#work" className="btn btn-primary text-center rounded-full px-8 py-3.5 bg-accent text-bg font-semibold hover:opacity-90 transition duration-300">
                       Projelerimi Gör
                     </a>
-                    <a href="#contact" className="btn border border-white/10 hover:border-accent hover:text-accent rounded-full px-8 py-3.5 font-semibold bg-white/5 transition duration-300">
+                    <a href="#contact" className="btn text-center border border-white/10 hover:border-accent hover:text-accent rounded-full px-8 py-3.5 font-semibold bg-white/5 transition duration-300">
                       İletişime Geç ↗
                     </a>
                   </div>
                 </div>
 
                 {/* Profile Avatar */}
-                <div className="blur-in flex-shrink-0 flex items-center justify-center z-10">
-                  <div className="relative w-64 h-72 md:w-80 md:h-96 flex items-center justify-center animate-pulse-glow">
+                <div className="blur-in flex-shrink-0 flex items-center justify-center z-10 w-full md:w-auto">
+                  <div className="relative w-48 h-56 sm:w-64 sm:h-72 md:w-80 md:h-96 flex items-center justify-center animate-pulse-glow">
                     <div className="w-[92%] h-[92%] bg-gradient-to-tr from-[#6C63FF] to-accent p-[2px]" style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}>
                       <img 
                         src="/assets/profile.png?v=8" 
@@ -573,15 +562,15 @@ export default function App() {
             </section>
 
             {/* Selected Works Bento Grid */}
-            <section id="work" className="py-24 bg-bg/90 backdrop-blur-sm relative z-20">
+            <section id="work" className="py-20 md:py-24 bg-bg/90 backdrop-blur-sm relative z-20">
               <div className="container max-w-[1200px] mx-auto px-6">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 md:mb-16">
                   <div className="scroll-reveal">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-8 h-[1px] bg-accent" />
                       <span className="text-xs text-accent uppercase tracking-[0.3em] font-bold">PORTFOLYO</span>
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-display font-bold text-white">
+                    <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
                       Seçilmiş <span className="italic font-normal">Projeler</span>
                     </h2>
                   </div>
@@ -591,7 +580,7 @@ export default function App() {
                       <button
                         key={cat}
                         onClick={() => setProjectFilter(cat)}
-                        className={`text-xs uppercase font-semibold px-5 py-2.5 rounded-full border transition duration-300 ${
+                        className={`text-[10px] sm:text-xs uppercase font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border transition duration-300 ${
                           projectFilter === cat 
                             ? "bg-accent text-bg border-accent shadow-md shadow-accent/10"
                             : "bg-surface border-white/[0.05] text-muted hover:border-white/10 hover:text-white"
@@ -606,6 +595,7 @@ export default function App() {
                 <motion.div layout className="grid grid-cols-1 md:grid-cols-12 gap-6">
                   <AnimatePresence mode="popLayout">
                     {filteredProjects.map((project, idx) => {
+                      // Custom Bento spanning layout remains on desktop, snaps to full width on mobile
                       const colSpan = idx % 4 === 0 || idx % 4 === 3 ? "md:col-span-7" : "md:col-span-5";
                       return (
                         <motion.div
@@ -615,18 +605,17 @@ export default function App() {
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.9 }}
                           transition={{ duration: 0.4 }}
-                          className={`${colSpan} group relative`}
+                          className={`col-span-1 ${colSpan} group relative`}
                           onMouseMove={handleCardTilt}
                           onMouseLeave={handleCardReset}
                           style={{ perspective: 1000 }}
                         >
-                          {/* FEATURE 2: card-spotlight class for mouse-tracking glow */}
-                          <div className="project-card project-card-inner card-spotlight relative bg-surface/80 backdrop-blur-md border border-white/[0.06] rounded-3xl p-8 h-full flex flex-col justify-between transition-[border-color,box-shadow,background-color] duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-black/50 overflow-hidden">
+                          <div className="project-card project-card-inner card-spotlight relative bg-surface/80 backdrop-blur-md border border-white/[0.06] rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between transition-[border-color,box-shadow,background-color] duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-black/50 overflow-hidden">
                             <div className="absolute inset-0 halftone-overlay opacity-0 group-hover:opacity-[0.04] transition-opacity duration-300 pointer-events-none" />
 
                             <div className="relative z-[2]">
                               <div className="flex justify-between items-start mb-6">
-                                <span className={`text-[10px] font-bold tracking-widest px-3 py-1 rounded border uppercase ${
+                                <span className={`text-[9px] sm:text-[10px] font-bold tracking-widest px-2.5 py-1 rounded border uppercase ${
                                   project.ai 
                                     ? "text-accent border-accent/25 bg-accent/5 animate-pulse-glow" 
                                     : "text-muted border-white/10 bg-white/5"
@@ -634,10 +623,10 @@ export default function App() {
                                   {project.badge}
                                 </span>
                               </div>
-                              <h3 className="text-2xl font-display font-bold text-white mb-3 tracking-tight group-hover:text-accent transition duration-300">
+                              <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-3 tracking-tight group-hover:text-accent transition duration-300">
                                 {project.title}
                               </h3>
-                              <p className="text-sm text-muted mb-8 leading-relaxed">
+                              <p className="text-xs sm:text-sm text-muted mb-8 leading-relaxed">
                                 {project.desc}
                               </p>
                             </div>
@@ -645,7 +634,7 @@ export default function App() {
                             <div className="relative z-[2]">
                               <div className="flex flex-wrap gap-1.5 mb-6">
                                 {project.tags.map(tag => (
-                                  <span key={tag} className="font-code text-[10px] text-white/70 bg-white/[0.03] border border-white/[0.06] px-2.5 py-1 rounded">
+                                  <span key={tag} className="font-code text-[9px] sm:text-[10px] text-white/70 bg-white/[0.03] border border-white/[0.06] px-2.5 py-1 rounded">
                                     {tag}
                                   </span>
                                 ))}
@@ -665,71 +654,71 @@ export default function App() {
             </section>
 
             {/* Education & Skills Section */}
-            <section id="education" className="py-24 bg-surface/50 backdrop-blur-sm border-y border-white/[0.04] relative z-20 overflow-hidden">
-              {/* FEATURE 5: Aurora for this section */}
+            <section id="education" className="py-20 md:py-24 bg-surface/50 backdrop-blur-sm border-y border-white/[0.04] relative z-20 overflow-hidden">
               <div className="aurora-mesh" style={{ opacity: 0.08 }} />
               
               <div className="container max-w-[1200px] mx-auto px-6 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                   
-                  <div className="lg:col-span-7">
+                  {/* Left Column: Education */}
+                  <div className="lg:col-span-7 w-full">
                     <div className="scroll-reveal">
                       <div className="flex items-center gap-3 mb-4">
                         <div className="w-8 h-[1px] bg-accent" />
                         <span className="text-xs text-accent uppercase tracking-[0.3em] font-bold">AKADEMİK</span>
                       </div>
-                      <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-16">
+                      <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-10 md:mb-16">
                         Eğitim <span className="italic font-normal">Geçmişi</span>
                       </h2>
                     </div>
 
                     <div className="flex flex-col gap-6">
                       {/* High School */}
-                      <div className="scroll-reveal-left stagger-1 group relative bg-surface/80 backdrop-blur-md border border-white/[0.06] rounded-3xl p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8 hover:border-white/10 transition-all duration-300 card-spotlight">
+                      <div className="scroll-reveal-left stagger-1 group relative bg-surface/80 backdrop-blur-md border border-white/[0.06] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 hover:border-white/10 transition-all duration-300 card-spotlight">
                         <div className="flex-1 relative z-[2]">
                           <span className="font-code text-xs text-accent font-semibold">2019 - 2023</span>
-                          <h3 className="text-xl font-display font-bold text-white mt-2 mb-1">Ali Rıza Özderici Anadolu Lisesi</h3>
+                          <h3 className="text-lg sm:text-xl font-display font-bold text-white mt-2 mb-1">Ali Rıza Özderici Anadolu Lisesi</h3>
                           <p className="text-xs text-muted">Sayısal Bölüm Mezunu</p>
                         </div>
-                        <div className="flex items-center gap-4 relative z-[2]">
-                          <div className="relative w-20 h-20 flex items-center justify-center">
+                        <div className="flex items-center gap-4 relative z-[2] self-end sm:self-auto">
+                          <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
                             <svg className="-rotate-95 w-full h-full" viewBox="0 0 100 100">
                               <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="8" />
-                              <circle cx="50" cy="50" r="40" fill="none" stroke="#6C63FF" strokeWidth="8" strokeDasharray="251.2" strokeDashoffset={251.2 - (251.2 * 0.889)} strokeLinecap="round" className="transition-all duration-1000" />
+                              <circle cx="50" cy="50" r="40" fill="none" stroke="#6C63FF" strokeWidth="8" strokeDasharray="251.2" strokeDashoffset={251.2 - (251.2 * 0.889)} strokeLinecap="round" />
                             </svg>
-                            <span className="absolute text-sm font-display font-bold">88.9</span>
+                            <span className="absolute text-xs sm:text-sm font-display font-bold">88.9</span>
                           </div>
-                          <span className="text-[10px] text-muted font-code uppercase">ORT.</span>
+                          <span className="text-[9px] sm:text-[10px] text-muted font-code uppercase">ORT.</span>
                         </div>
                       </div>
 
                       {/* University */}
-                      <div className="scroll-reveal-left stagger-2 group relative bg-surface/80 backdrop-blur-md border border-white/[0.06] rounded-3xl p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8 hover:border-white/10 transition-all duration-300 card-spotlight">
+                      <div className="scroll-reveal-left stagger-2 group relative bg-surface/80 backdrop-blur-md border border-white/[0.06] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 hover:border-white/10 transition-all duration-300 card-spotlight">
                         <div className="flex-1 relative z-[2]">
                           <span className="font-code text-xs text-accent font-semibold">2023 - Devam</span>
-                          <h3 className="text-xl font-display font-bold text-white mt-2 mb-1">İstanbul Aydın Üniversitesi</h3>
+                          <h3 className="text-lg sm:text-xl font-display font-bold text-white mt-2 mb-1">İstanbul Aydın Üniversitesi</h3>
                           <p className="text-xs text-muted">Bilgisayar Mühendisliği (Lisans)</p>
                         </div>
-                        <div className="flex items-center gap-4 relative z-[2]">
-                          <div className="relative w-20 h-20 flex items-center justify-center">
+                        <div className="flex items-center gap-4 relative z-[2] self-end sm:self-auto">
+                          <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
                             <svg className="-rotate-95 w-full h-full" viewBox="0 0 100 100">
                               <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="8" />
-                              <circle cx="50" cy="50" r="40" fill="none" stroke="#00F5C4" strokeWidth="8" strokeDasharray="251.2" strokeDashoffset={251.2 - (251.2 * (3.08 / 4))} strokeLinecap="round" className="transition-all duration-1000" />
+                              <circle cx="50" cy="50" r="40" fill="none" stroke="#00F5C4" strokeWidth="8" strokeDasharray="251.2" strokeDashoffset={251.2 - (251.2 * (3.08 / 4))} strokeLinecap="round" />
                             </svg>
-                            <span className="absolute text-sm font-display font-bold">3.08</span>
+                            <span className="absolute text-xs sm:text-sm font-display font-bold">3.08</span>
                           </div>
-                          <span className="text-[10px] text-muted font-code uppercase">GPA</span>
+                          <span className="text-[9px] sm:text-[10px] text-muted font-code uppercase">GPA</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Right Column: Skills */}
-                  <div id="skills" className="lg:col-span-5 flex flex-col justify-between h-full lg:pt-28">
+                  <div id="skills" className="lg:col-span-5 flex flex-col justify-between h-full lg:pt-28 w-full">
                     <div className="flex flex-col gap-10 mb-12">
                       {SKILL_CATEGORIES.map((cat, idx) => (
                         <div key={idx} className="scroll-reveal-right stagger-1">
-                          <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-5 flex items-center gap-2">
+                          <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-5 flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                             {cat.title}
                           </h3>
@@ -737,10 +726,10 @@ export default function App() {
                             {cat.skills.map((skill) => (
                               <div
                                 key={skill.name}
-                                className="skill-pill group relative cursor-pointer flex items-center rounded-xl border border-white/[0.05] bg-surface/80 backdrop-blur-sm hover:border-accent/40 hover:bg-white/[0.02] px-4 py-2.5 transition-all duration-300"
+                                className="skill-pill group relative cursor-pointer flex items-center rounded-xl border border-white/[0.05] bg-surface/80 backdrop-blur-sm hover:border-accent/40 hover:bg-white/[0.02] px-3.5 sm:px-4 py-2 sm:py-2.5 transition-all duration-300"
                               >
                                 <span className="text-xs font-semibold text-white/95">{skill.name}</span>
-                                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100 pointer-events-none transition-all duration-200 w-48 text-center text-[10px] bg-bg border border-accent/30 text-white rounded p-2 shadow-2xl z-50">
+                                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100 pointer-events-none transition-all duration-200 w-44 sm:w-48 text-center text-[10px] bg-bg border border-accent/30 text-white rounded p-2 shadow-2xl z-50">
                                   {skill.note}
                                 </span>
                               </div>
@@ -751,7 +740,7 @@ export default function App() {
                     </div>
 
                     {/* Human Languages */}
-                    <div className="scroll-reveal-right stagger-3 rounded-2xl border border-white/[0.05] bg-surface/60 backdrop-blur-md p-6">
+                    <div className="scroll-reveal-right stagger-3 rounded-2xl border border-white/[0.05] bg-surface/60 backdrop-blur-md p-5 sm:p-6">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Diller</h4>
                       <div className="flex flex-col gap-4">
                         <div>
@@ -780,14 +769,14 @@ export default function App() {
             </section>
 
             {/* Courses Taken Grouped Accordions */}
-            <section id="courses" className="py-24 bg-bg/90 backdrop-blur-sm relative z-20">
+            <section id="courses" className="py-20 md:py-24 bg-bg/90 backdrop-blur-sm relative z-20">
               <div className="container max-w-[900px] mx-auto px-6">
                 <div className="scroll-reveal">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-8 h-[1px] bg-accent" />
                     <span className="text-xs text-accent uppercase tracking-[0.3em] font-bold">MÜFREDAT</span>
                   </div>
-                  <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-16">
+                  <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-12 md:mb-16">
                     Alınan <span className="italic font-normal">Dersler</span>
                   </h2>
                 </div>
@@ -805,9 +794,9 @@ export default function App() {
                       >
                         <button
                           onClick={() => toggleAccordion(gIdx)}
-                          className="w-full flex items-center justify-between p-6 text-left cursor-pointer transition duration-300"
+                          className="w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer transition duration-300"
                         >
-                          <span className="text-sm md:text-base font-semibold text-white/95">{group.title}</span>
+                          <span className="text-xs sm:text-sm md:text-base font-semibold text-white/95">{group.title}</span>
                           <span className={`text-accent font-code font-bold transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}>
                             <ChevronDown className="w-4 h-4" />
                           </span>
@@ -822,8 +811,8 @@ export default function App() {
                               transition={{ duration: 0.3, ease: "easeInOut" }}
                               className="overflow-hidden"
                             >
-                              <div className="p-6 pt-0 border-t border-white/[0.03]">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div className="p-5 sm:p-6 pt-0 border-t border-white/[0.03]">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                   {group.courses.map((course, cIdx) => (
                                     <div 
                                       key={cIdx} 
@@ -835,8 +824,8 @@ export default function App() {
                                             : "bg-white/[0.01] border-white/[0.03]"
                                       }`}
                                     >
-                                      <div>
-                                        <span className={`font-code text-[10px] px-2 py-0.5 rounded ${
+                                      <div className="pr-2">
+                                        <span className={`font-code text-[9px] px-2 py-0.5 rounded ${
                                           course.highlight 
                                             ? "bg-accent/10 text-accent font-semibold" 
                                             : group.isOngoing
@@ -848,7 +837,7 @@ export default function App() {
                                         <h4 className="text-xs font-semibold text-white/90 mt-2">{course.name}</h4>
                                       </div>
                                       
-                                      <div className="flex items-center gap-2">
+                                      <div className="flex items-center gap-2 flex-shrink-0">
                                         {group.isOngoing && <span className="w-1.5 h-1.5 rounded-full bg-[#6C63FF] shadow-[0_0_8px_#6C63FF] animate-ping" />}
                                         <span className={`font-code text-xs font-bold ${
                                           course.highlight 
@@ -875,10 +864,10 @@ export default function App() {
             </section>
 
             {/* FEATURE 3: Stats section with Animated Counters */}
-            <section className="py-24 bg-surface/60 backdrop-blur-md border-y border-white/[0.04] relative z-20 overflow-hidden">
+            <section className="py-20 md:py-24 bg-surface/60 backdrop-blur-md border-y border-white/[0.04] relative z-20 overflow-hidden">
               <div className="aurora-mesh" style={{ opacity: 0.06 }} />
               <div className="container max-w-[1000px] mx-auto px-6 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 text-center">
                   {STATS.map((stat, i) => (
                     <AnimatedStat
                       key={i}
@@ -894,18 +883,18 @@ export default function App() {
             </section>
 
             {/* Contact / Footer Section */}
-            <section id="contact" className="relative pt-32 pb-16 bg-bg/80 backdrop-blur-sm overflow-hidden flex flex-col justify-between">
+            <section id="contact" className="relative pt-24 md:pt-32 pb-16 bg-bg/80 backdrop-blur-sm overflow-hidden flex flex-col justify-between">
               <div className="aurora-mesh" style={{ opacity: 0.1 }} />
               <div className="absolute inset-0 bg-bg/50 z-10" />
 
               <div className="container max-w-[1000px] mx-auto px-6 relative z-20">
-                <div className="scroll-reveal flex flex-col items-center text-center mb-12">
+                <div className="scroll-reveal flex flex-col items-center text-center mb-10 md:mb-12">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-8 h-[1px] bg-accent" />
                     <span className="text-xs text-accent uppercase tracking-[0.3em] font-bold">İLETİŞİM</span>
                   </div>
                   
-                  <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-4">
+                  <h2 className="text-3xl md:text-6xl font-display font-bold text-white mb-4">
                     Bir Projeniz mi Var? <br />
                     <span className="italic font-normal">Konuşalım.</span>
                   </h2>
@@ -913,29 +902,30 @@ export default function App() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-8">
                   
-                  <div className="lg:col-span-5 flex flex-col justify-between h-full text-left">
+                  {/* Left Form Info */}
+                  <div className="lg:col-span-5 flex flex-col justify-between h-full text-center md:text-left w-full">
                     <div className="scroll-reveal-left">
                       <h3 className="text-xl font-display font-bold text-white mb-4">Fikirleri Kodlayalım ☕</h3>
-                      <p className="text-sm text-muted mb-8 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-muted mb-8 leading-relaxed">
                         Staj fırsatları, heyecan verici proje ortaklıkları, teknik beyin fırtınaları veya sadece bir "merhaba" demek için bana yazabilirsin. Gelen kutumu sürekli kontrol ediyor, en kısa sürede geri dönüş yapıyorum!
                       </p>
                     </div>
 
-                    <div className="flex flex-col gap-4 scroll-reveal-left stagger-2">
+                    <div className="flex flex-col gap-4 scroll-reveal-left stagger-2 items-center md:items-start w-full">
                       <a 
                         href="mailto:ardakarataas@icloud.com" 
-                        className="group flex items-center gap-4 p-4 rounded-2xl bg-surface/30 backdrop-blur-md border border-white/[0.04] hover:border-accent/30 hover:bg-surface/50 transition-all duration-300 w-full card-spotlight"
+                        className="group flex items-center gap-4 p-4 rounded-2xl bg-surface/30 backdrop-blur-md border border-white/[0.04] hover:border-accent/30 hover:bg-surface/50 transition-all duration-300 w-full card-spotlight text-left"
                       >
-                        <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent group-hover:text-bg transition duration-300 relative z-[2]">
+                        <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent group-hover:text-bg transition duration-300 relative z-[2] flex-shrink-0">
                           <Mail className="w-4 h-4 text-accent group-hover:text-bg" />
                         </div>
-                        <div className="relative z-[2]">
-                          <span className="block text-[10px] text-muted font-code uppercase">E-POSTA</span>
-                          <span className="text-sm font-semibold text-white/90">ardakarataas@icloud.com</span>
+                        <div className="relative z-[2] overflow-hidden">
+                          <span className="block text-[9px] sm:text-[10px] text-muted font-code uppercase">E-POSTA</span>
+                          <span className="text-xs sm:text-sm font-semibold text-white/90 truncate block">ardakarataas@icloud.com</span>
                         </div>
                       </a>
 
-                      <div className="flex gap-4 mt-4">
+                      <div className="flex gap-4 mt-4 justify-center md:justify-start">
                         <a 
                           href="https://github.com/Ardakaratas1" 
                           target="_blank" 
@@ -957,10 +947,10 @@ export default function App() {
                   </div>
 
                   {/* Right Column: Contact Form */}
-                  <div className="lg:col-span-7 scroll-reveal-right">
+                  <div className="lg:col-span-7 scroll-reveal-right w-full">
                     <form 
                       onSubmit={handleFormSubmit}
-                      className="bg-surface/50 border border-white/[0.06] backdrop-blur-md rounded-3xl p-8 flex flex-col gap-5 hover:border-white/[0.12] transition-all duration-300 card-spotlight"
+                      className="bg-surface/50 border border-white/[0.06] backdrop-blur-md rounded-3xl p-6 sm:p-8 flex flex-col gap-5 hover:border-white/[0.12] transition-all duration-300 card-spotlight"
                     >
                       <h3 className="text-lg font-semibold text-white/95 mb-1 text-left relative z-[2]">Doğrudan Mesaj Gönder</h3>
                       
@@ -982,7 +972,7 @@ export default function App() {
                         <input 
                           type="email" 
                           id="email"
-                          value={formEmail}
+                          value={formFormEmail}
                           onChange={(e) => setFormEmail(e.target.value)}
                           placeholder="Örn: ahmet@example.com"
                           className="bg-black/35 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/40 text-white placeholder:text-muted/40 transition duration-300 w-full"
@@ -1049,7 +1039,7 @@ export default function App() {
 
                 <div className="w-full h-px bg-white/5 mb-8 mt-16" />
 
-                <div className="w-full flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted font-code">
+                <div className="w-full flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted font-code text-center md:text-left">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-accent shadow-[0_0_8px_#00F5C4] animate-ping" />
                     <span>Yeni Projeler İçin Müsait</span>
