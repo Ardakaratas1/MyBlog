@@ -972,7 +972,7 @@ export default function App() {
                         <input 
                           type="email" 
                           id="email"
-                          value={formFormEmail}
+                          value={formEmail}
                           onChange={(e) => setFormEmail(e.target.value)}
                           placeholder="Örn: ahmet@example.com"
                           className="bg-black/35 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/40 text-white placeholder:text-muted/40 transition duration-300 w-full"

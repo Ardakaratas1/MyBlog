@@ -1,120 +1,75 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
+  const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      // Scroll state
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-
-      // Active section calculation
-      const sections = ["hero", "work", "education", "skills", "courses", "contact"];
-      let current = "hero";
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 160) {
-            current = sectionId;
-          }
-        }
-      }
-      setActiveSection(current);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    const target = document.getElementById(targetId);
-    if (target) {
-      const offset = 80; // height offset
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = target.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
-    }
-  };
-
-  const navItems = [
-    { label: "Ana Sayfa", id: "hero" },
-    { label: "Projeler", id: "work" },
-    { label: "Eğitim", id: "education" },
-    { label: "Yetenekler", id: "skills" },
-    { label: "Dersler", id: "courses" },
+  const navLinks = [
+    { href: "#hero", label: "Ana Sayfa" },
+    { href: "#work", label: "Projeler" },
+    { href: "#education", label: "Eğitim" },
+    { href: "#skills", label: "Yetenekler" },
+    { href: "#courses", label: "Dersler" },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
-      <div 
-        className={`inline-flex items-center rounded-full border border-white/[0.08] bg-surface/85 backdrop-blur-md px-3 py-2 transition-all duration-300 ${
-          isScrolled ? "shadow-lg shadow-black/30 border-white/[0.12]" : ""
-        }`}
-      >
-        {/* Logo */}
-        <a 
-          href="#hero" 
-          onClick={(e) => handleNavClick(e, "hero")}
-          className="group relative flex items-center justify-center w-8 h-8 rounded-full bg-bg overflow-hidden cursor-pointer"
-        >
-          {/* Logo accent ring */}
-          <div className="absolute inset-0 rounded-full p-[1.5px] accent-gradient group-hover:rotate-180 transition-transform duration-700" />
-          <div className="absolute inset-[1.5px] rounded-full bg-bg flex items-center justify-center">
-            <span className="font-display font-bold italic text-xs tracking-tighter text-white">AK</span>
-          </div>
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-bg/70 backdrop-blur-md border-b border-white/[0.04] px-6 py-4">
+      <div className="max-w-[1200px] mx-auto flex justify-between items-center">
+        {/* Sol taraftaki Logo / İsim */}
+        <a href="#hero" className="font-display font-bold text-white tracking-wider hover:text-accent transition duration-300">
+          AK<span className="text-accent">.</span>
         </a>
 
-        {/* Divider */}
-        <div className="w-px h-4 bg-white/10 mx-2 md:mx-3" />
-
-        {/* Links */}
-        <div className="flex items-center gap-1 md:gap-2">
-          {navItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                className={`text-[11px] md:text-xs rounded-full px-3 py-1.5 transition-all duration-300 font-medium ${
-                  isActive 
-                    ? "text-accent bg-white/[0.05]" 
-                    : "text-muted hover:text-text-primary hover:bg-white/[0.03]"
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+        {/* Masaüstü Menüsü: Mobilde tamamen gizli (`hidden`), md ekrandan itibaren esnek */}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-xs uppercase font-semibold tracking-widest text-muted hover:text-white transition duration-300"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="text-xs uppercase font-bold tracking-widest px-5 py-2.5 rounded-full bg-accent text-bg hover:opacity-90 transition duration-300"
+          >
+            İletişim
+          </a>
         </div>
 
-        {/* Divider */}
-        <div className="w-px h-4 bg-white/10 mx-2 md:mx-3" />
-
-        {/* Say Hi Button */}
-        <a 
-          href="#contact"
-          onClick={(e) => handleNavClick(e, "contact")}
-          className="relative group inline-flex items-center justify-center rounded-full text-[11px] md:text-xs font-semibold px-4 py-1.5 overflow-hidden transition-all duration-300 bg-accent text-bg hover:opacity-90"
+        {/* Mobil Hamburger Butonu: Sadece küçük ekranlarda görünür (`md:hidden`) */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="block md:hidden text-white focus:outline-none z-50 p-1 cursor-pointer"
         >
-          <span>İletişim</span>
-          <span className="ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-        </a>
+          {isOpen ? <X className="w-6 h-6 text-accent" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
+
+      {/* Mobil Açılır Menü Paneli */}
+      {isOpen && (
+        <div className="absolute top-full left-0 right-0 bg-black/95 backdrop-blur-lg border-b border-white/[0.06] flex flex-col items-center p-8 gap-6 animate-fade-in md:hidden shadow-2xl">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="text-sm uppercase font-semibold tracking-widest text-white/90 hover:text-accent transition duration-300 w-full text-center py-2"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            onClick={() => setIsOpen(false)}
+            className="text-sm uppercase font-bold tracking-widest px-8 py-3 rounded-full bg-accent text-bg w-full text-center hover:opacity-90 transition duration-300 mt-2"
+          >
+            İletişim
+          </a>
+        </div>
+      )}
     </nav>
   );
 }
